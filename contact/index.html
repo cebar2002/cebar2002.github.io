@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Contact — Alejandro Escobar (cebar2002)</title>
+<meta name="description" content="Get in touch with Alejandro Escobar (cebar2002), Roblox Lead Programmer. Discord, LinkedIn or send a message directly.">
+<link rel="canonical" href="https://cebar2002.github.io/contact/">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact — Alejandro Escobar, Roblox Lead Programmer">
+<meta property="og:description" content="Let's build your next game. Send me a message.">
+<meta property="og:image" content="https://cebar2002.github.io/og.png">
+<meta property="og:url" content="https://cebar2002.github.io/contact/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4da3ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0e1116;--panel:#161b22;--line:#262d36;--text:#e6e9ee;--muted:#9aa4b2;--accent:#4da3ff;
+    --f-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-head:"Space Grotesk","Inter",system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{min-height:100vh;background:radial-gradient(ellipse 60% 70% at 28% 45%,#17263d 0%,#111a28 40%,#0e1116 75%) fixed,var(--bg);
+    color:var(--text);font:16px/1.6 var(--f-body)}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+  /* top bar */
+  nav.topbar{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s,backdrop-filter .3s}
+  nav.topbar.scrolled{background:rgba(14,17,22,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+  nav.topbar .wrap{height:68px;display:flex;align-items:center;gap:12px}
+  .back{margin-right:auto;font-family:var(--f-mono);font-size:12.5px;color:var(--muted);transition:color .2s}
+  .back:hover{color:var(--text)}
+  .nbtn{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:10px;font-weight:600;font-size:14px;color:var(--text);
+    border:1px solid rgba(230,233,238,.35);transition:border-color .2s,color .2s}
+  .nbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* layout: the 3D scene fills the whole page, the panel floats over it */
+  nav.topbar .wrap,main.wrap{max-width:none;padding-left:5vw;padding-right:5vw}
+  main.wrap{position:relative;z-index:2;min-height:100vh;display:grid;grid-template-columns:1fr minmax(380px,500px);gap:40px;align-items:center;
+    padding-top:84px;padding-bottom:32px;pointer-events:none}
+  .panel{grid-column:2;justify-self:end;width:100%;pointer-events:auto;background:rgba(15,20,28,.72);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:30px 30px 26px;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(77,163,255,.04),inset 0 1px 0 rgba(255,255,255,.06);animation:float 7s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  /* 3D avatar (same scene as the home page), fixed behind everything */
+  .hero3d{position:fixed;inset:0;z-index:0;cursor:pointer;user-select:none}
+  .hero3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+  .hero3d-fallback{display:none;position:absolute;left:30%;top:50%;width:200px;transform:translate(-50%,-50%);border-radius:50%}
+  .hero3d.nogl .hero3d-fallback{display:block}
+  .bubble{position:absolute;top:22%;left:30%;white-space:nowrap;min-height:40px;background:rgba(22,27,34,.92);border:1px solid var(--line);
+    padding:10px 14px;border-radius:14px 14px 14px 4px;font-family:var(--f-mono);font-size:13px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.4);
+    backdrop-filter:blur(6px);z-index:2}
+  .caret{display:inline-block;width:2px;height:1em;background:var(--accent);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  .nametag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:none;z-index:2;white-space:nowrap;
+    font-family:var(--f-head);font-weight:600;font-size:clamp(22px,2vw,28px);color:#fff;letter-spacing:-.01em;
+    text-shadow:0 2px 6px rgba(0,0,0,.55),0 6px 18px rgba(0,0,0,.35);opacity:0;transition:opacity .4s}
+  .hero3d.ready .nametag{opacity:1}
+  #snd-slot{display:inline-flex}
+
+  /* right column */
+  .kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  h1{font-family:var(--f-head);font-size:clamp(32px,3vw,44px);line-height:1.05;letter-spacing:-.02em;margin-bottom:12px}
+  .lead{color:var(--muted);font-size:17px;margin-bottom:22px;max-width:520px}
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;color:var(--text);
+    font-size:14px;background:var(--panel);transition:border-color .2s}
+  .btn:hover{border-color:var(--accent)}
+  .ico{width:22px;height:22px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+  .discord{padding-right:8px;gap:10px;color:#fff;
+    background:linear-gradient(180deg,#7480fa 0%,#4f5be9 100%);border-color:#3540c2;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.18),0 2px 0 #2f38a8,0 8px 18px rgba(0,0,0,.35)}
+  .discord:hover{border-color:#3540c2;filter:brightness(1.07)}
+  .discord a{display:inline-flex;align-items:center;gap:8px;color:#fff;font-family:var(--f-mono);font-size:13.5px}
+  .copy{background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:6px;color:#fff;font:13px var(--f-mono);line-height:1;padding:4px 7px;cursor:pointer}
+
+  .or{display:flex;align-items:center;gap:14px;margin:28px 0 18px;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.08)}
+
+  form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  label{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  label i{font-style:normal;text-transform:none;letter-spacing:0;opacity:.7}
+  input,select,textarea{width:100%;background:rgba(22,27,34,.75);border:1px solid var(--line);border-radius:10px;color:var(--text);
+    font:15px var(--f-body);padding:11px 13px;transition:border-color .2s,box-shadow .2s}
+  textarea{min-height:110px;resize:vertical}
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(77,163,255,.15)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .send{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .submit{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 26px;border-radius:10px;font:600 15px var(--f-body);cursor:pointer;
+    background:linear-gradient(180deg,#72b8ff 0%,#3b94f3 100%);border:1px solid #1d6bc2;color:#04101d;text-shadow:0 1px 0 rgba(255,255,255,.25);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.16),0 2px 0 #1a5aa3,0 8px 18px rgba(0,0,0,.35);transition:transform .12s,filter .2s}
+  .submit:hover{filter:brightness(1.07);transform:translateY(-1px)}
+  .submit:active{transform:translateY(2px)}
+  .submit[disabled]{opacity:.6;cursor:wait;transform:none}
+  .status-msg{font-size:14px;color:var(--muted)}
+  .status-msg.ok{color:#2ecc71}
+  .status-msg.err{color:#ff6b6b}
+  .note{grid-column:1/-1;font-size:12.5px;color:var(--muted);opacity:.8}
+
+  @keyframes blink{50%{opacity:0}}
+  @media (max-width:960px){
+    main.wrap{grid-template-columns:1fr;gap:0;padding-top:0;align-items:start}
+    .spacer{height:66vh}
+    .panel{grid-column:1;padding:26px 20px;animation:none}
+  }
+  @media (max-width:560px){form{grid-template-columns:1fr}.bubble{white-space:normal;max-width:190px}}
+  @media (prefers-reduced-motion:reduce){.caret,.panel{animation:none}}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="wrap">
+    <a class="back" href="/">← Back to portfolio</a>
+    <span id="snd-slot"></span>
+    <a class="nbtn" href="/#experience">Experience</a>
+  </div>
+</nav>
+
+<div class="hero3d" id="hero3d" aria-label="3D model of my Roblox avatar standing on a studded baseplate">
+  <img class="hero3d-fallback" src="images/avatar.png" alt="My Roblox avatar">
+  <div class="bubble" id="bubble" aria-live="polite"><span id="typed"></span><span class="caret" aria-hidden="true"></span></div>
+  <div class="nametag" id="nametag">cebar2002</div>
+</div>
+
+<main class="wrap">
+  <div class="spacer" aria-hidden="true"></div>
+  <section class="panel">
+    <div class="kicker">Contact</div>
+    <h1>Let's build your next game.</h1>
+    <p class="lead">Open to commissions and part-time work. Message me on Discord, or write a quick email below.</p>
+    <div class="links">
+      <span class="btn discord"><a href="https://discord.com/users/345744668610527233" target="_blank" rel="noopener"><img class="ico" src="images/icon-discord.png" alt="Discord">cescobar_2002</a><button class="copy" type="button" data-copy="cescobar_2002" title="Copy username" aria-label="Copy Discord username">⧉</button></span>
+      <a class="btn" href="https://www.linkedin.com/in/alejandro-jos%C3%A9-alberto-escobar-varas-939b0a286" target="_blank" rel="noopener"><img class="ico" src="images/icon-linkedin.png" alt="LinkedIn">LinkedIn</a>
+    </div>
+
+    <div class="or">or send an email</div>
+
+    <form id="cform" novalidate>
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="f-type">Project type</label>
+        <select id="f-type" name="tema">
+          <option>Full game</option>
+          <option>Specific systems</option>
+          <option>Optimization / bug fixing</option>
+          <option>Brand experience</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required placeholder="What are you building, and what do you need from me?"></textarea></div>
+      <div class="send">
+        <button class="submit" type="submit">Send email</button>
+        <span class="status-msg" id="cstatus" role="status">Opens your email app with the message ready.</span>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script>
+  /* ================= CONTACT FORM =================
+     "Send email" opens the visitor's email app with everything filled in (mailto:). */
+  var CONTACT_EMAIL = 'alejandro.escobar@mystara.cl';
+
+  window.HERO_OPTS = { floor: 'wide', avatarX: 0.3, avatarXNarrow: 0.5, zoom: 1.45 };
+
+  window.HERO_PHRASES = [
+    "Let's build something cool!",
+    'Tell me about your game',
+    'I reply on Discord too',
+    'Usually within 24h ⚡',
+  ];
+
+  (function(){
+    var form=document.getElementById('cform'), st=document.getElementById('cstatus');
+    function say(t,cls){st.textContent=t;st.className='status-msg'+(cls?' '+cls:'');}
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var ok=true;
+      ['f-name','f-msg'].forEach(function(id){var el=document.getElementById(id);if(!el.value.trim()){el.style.borderColor='#ff6b6b';ok=false;}else el.style.borderColor='';});
+      if(!ok){say('Please add your name and a message.','err');return;}
+      var name=form.name.value.trim(), type=form.tema.value, msg=form.message.value.trim();
+      var subject='Portfolio inquiry · '+type+' · '+name;
+      var body=msg+'\n\n— '+name+'\nProject type: '+type;
+      location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      say('Opening your email app… If nothing happens, write to '+CONTACT_EMAIL,'ok');
+    });
+
+    // copy Discord username
+    document.querySelectorAll('.copy[data-copy]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var done=function(){var o=b.textContent;b.textContent='✓';setTimeout(function(){b.textContent=o;},1200);};
+        if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.copy).then(done,done);else done();
+      });
+    });
+
+    // top bar background on scroll
+    var tb=document.querySelector('nav.topbar');
+    addEventListener('scroll',function(){tb.classList.toggle('scrolled',scrollY>40);},{passive:true});
+
+    // 2D fallback if WebGL never starts
+    setTimeout(function(){var b=document.getElementById('hero3d');if(b&&!b.classList.contains('ready')&&!b.querySelector('canvas')){b.classList.add('nogl');}},4000);
+  })();
+</script>
+<script type="importmap">{"imports":{"three":"/js/three.module.min.js"}}</script>
+<script type="module" src="js/hero3d.js"></script>
+<script data-goatcounter="https://cebar2002.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

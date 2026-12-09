@@ -390,15 +390,31 @@
   .status:hover{color:var(--text)}
   .status.busy .dot{background:#f5a623;animation-name:ping-busy}
   @keyframes ping-busy{0%{box-shadow:0 0 0 0 rgba(245,166,35,.6)}70%{box-shadow:0 0 0 8px rgba(245,166,35,0)}100%{box-shadow:0 0 0 0 rgba(245,166,35,0)}}
+  .btn-mail .ico{color:var(--accent);filter:none}
+  #snd-slot{display:inline-flex}
+  /* --- contact CTA + footer socials --- */
+  .cta{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 30px;border-radius:12px;font-weight:600;font-size:16px;color:#04101d;text-decoration:none;
+    background:linear-gradient(180deg,#72b8ff 0%,#3b94f3 100%);border:1px solid #1d6bc2;text-shadow:0 1px 0 rgba(255,255,255,.25);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.16),0 2px 0 #1a5aa3,0 10px 24px rgba(0,0,0,.4);transition:transform .12s,filter .2s}
+  .cta:hover{filter:brightness(1.07);transform:translateY(-1px);text-decoration:none}
+  .cta:active{transform:translateY(2px)}
+  .cta span{transition:transform .2s}
+  .cta:hover span{transform:translateX(3px)}
+  .fwrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .fsocial{display:flex;gap:8px}
+  .fsocial a{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel);transition:border-color .2s,transform .2s}
+  .fsocial a:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .fsocial img{width:20px;height:20px;object-fit:contain}
 </style>
 </head>
 <body>
 
 <nav class="topbar">
   <div class="wrap">
-    <a class="status" id="status" href="#contact"><span class="dot"></span><span id="status-text">Available for work</span></a>
+    <a class="status" id="status" href="/contact/"><span class="dot"></span><span id="status-text">Available for work</span></a>
+    <span id="snd-slot"></span>
     <a class="nbtn nbtn-outline" href="#experience">Experience</a>
-    <a class="nbtn nbtn-fill" href="#contact">Contact</a>
+    <a class="nbtn nbtn-fill" href="/contact/">Contact</a>
   </div>
 </nav>
 
@@ -693,13 +709,11 @@
 
   <section id="contact" class="contact">
     <div class="cpanel">
-      <div class="kicker">Contact</div>
       <h2>Let's build your next game.</h2>
-      <p class="clead">Open to commissions and part-time work. Send me a message on Discord and tell me about your project.</p>
+      <p class="clead">Open to commissions and part-time work. Tell me about your project.</p>
       <div class="links">
-      <span class="btn discord btn-primary"><a href="https://discord.com/users/345744668610527233" target="_blank" rel="noopener"><img class="ico" src="images/icon-discord.png" alt="Discord">cescobar_2002</a><button class="copy" type="button" data-copy="cescobar_2002" title="Copy username" aria-label="Copy Discord username">⧉</button></span>
-      <a class="btn" href="https://www.linkedin.com/in/alejandro-jos%C3%A9-alberto-escobar-varas-939b0a286" target="_blank" rel="noopener"><img class="ico" src="images/icon-linkedin.png" alt="LinkedIn">LinkedIn</a>
-    </div>
+        <a class="cta" href="/contact/">Contact me <span aria-hidden="true">→</span></a>
+      </div>
       <div class="cfacts">
         <div><b>Commission · Part-time</b><span>Availability</span></div>
         <div><b>Santiago, Chile (UTC-3)</b><span>Time zone</span></div>
@@ -712,7 +726,14 @@
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Alejandro Escobar · cebar2002</div>
+  <div class="wrap fwrap">
+    <span>© 2026 Alejandro Escobar</span>
+    <div class="fsocial">
+      <a href="https://www.roblox.com/users/95914583/profile" target="_blank" rel="noopener" aria-label="Roblox profile" title="Roblox"><img src="images/icon-roblox.png" alt=""></a>
+      <a href="https://discord.com/users/345744668610527233" target="_blank" rel="noopener" aria-label="Discord" title="Discord · cescobar_2002"><img src="images/icon-discord.png" alt=""></a>
+      <a href="https://www.linkedin.com/in/alejandro-jos%C3%A9-alberto-escobar-varas-939b0a286" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><img src="images/icon-linkedin.png" alt=""></a>
+    </div>
+  </div>
 </footer>
 
 <script>
