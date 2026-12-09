@@ -310,7 +310,10 @@ if (renderer) {
   st.textContent = '.snd{position:absolute;right:max(16px,calc(50% - 580px));top:16px;z-index:3;width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;'
     + 'background:rgba(22,27,34,.6);border:1px solid rgba(255,255,255,.08);color:#9aa4b2;cursor:pointer;backdrop-filter:blur(6px);transition:color .2s,border-color .2s}'
     + '.snd:hover{color:#e6e9ee;border-color:rgba(77,163,255,.5)}.snd svg{width:18px;height:18px}'
-    + '#snd-slot .snd{position:static;width:38px;height:38px}';
+    + '#snd-slot .snd{position:static;width:38px;height:38px}'
+    // mobile: no blue tap flash or long-press selection on the 3D scene
+    + '.hero3d,.hero3d *,.snd{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}'
+    + '.hero3d{touch-action:manipulation}';
   document.head.appendChild(st);
   const snd = document.createElement('button');
   snd.className = 'snd'; snd.type = 'button';
